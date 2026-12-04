@@ -1,13 +1,13 @@
 /* Offline shell: cache the app files so the app opens instantly, even offline. */
 // Change this number, and ?v= here and in index.html, with each release.
-const CACHE = 'spa-v3';
+const CACHE = 'spa-v4';
 const SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=3',
-  './js/settings.js?v=3',
-  './js/store.js?v=3',
-  './js/app.js?v=3',
+  './css/styles.css?v=4',
+  './js/settings.js?v=4',
+  './js/store.js?v=4',
+  './js/app.js?v=4',
   './assets/icon.svg',
   './assets/icon-maskable.svg',
   './manifest.webmanifest',

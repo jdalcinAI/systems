@@ -156,14 +156,15 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function money(n) {
+  // cur: a booking keeps the currency it was made in.
+  function money(n, cur) {
     var cents = Math.round(n * 100) % 100 !== 0;
     try {
       return new Intl.NumberFormat(D.spa.locale, {
-        style: 'currency', currency: D.spa.currency,
+        style: 'currency', currency: cur || D.spa.currency,
         minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0,
       }).format(n);
-    } catch (e) { return D.spa.currency + ' ' + Math.round(n).toLocaleString(); }
+    } catch (e) { return (cur || D.spa.currency) + ' ' + Math.round(n).toLocaleString(); }
   }
   function moneyShort(n) {
     if (n < 10000) return money(n);
@@ -781,7 +782,7 @@
       st.bookings.push({
         id: id, serviceId: s.id, therapistId: slot.therapists[0], date: d.date, min: d.min, duration: q.duration,
         addOns: d.addOns.slice(), subtotal: q.subtotal, discount: q.discount, offer: q.offer ? q.offer.label : null,
-        rebook: d.rebook, credit: q.credit, total: q.total, points: q.points, notes: old ? old.notes : '', status: 'upcoming', createdAt: Date.now(),
+        rebook: d.rebook, credit: q.credit, total: q.total, currency: D.spa.currency, points: q.points, notes: old ? old.notes : '', status: 'upcoming', createdAt: Date.now(),
       });
       st.credit = Math.max(0, st.credit - q.credit);
       st.points += q.points;
@@ -817,7 +818,7 @@
         '<div><small>Session</small><b>' + esc(s.name) + '</b></div>' +
         '<div><small>Specialist</small><b>' + esc(t.name) + '</b></div>' +
         '<div><small>When</small><b>' + dayLabel(b.date, true) + '<br>' + timeLabel(b.min) + ' · ' + durLabel(b.duration) + '</b></div>' +
-        '<div><small>Pay at the spa</small><b>' + money(b.total) + (saved ? ' <span class="muted" style="font-weight:500">(saved ' + money(saved) + ')</span>' : '') + '</b></div>' +
+        '<div><small>Pay at the spa</small><b>' + money(b.total, b.currency) + (saved ? ' <span class="muted" style="font-weight:500">(saved ' + money(saved, b.currency) + ')</span>' : '') + '</b></div>' +
       '</div>' + (state === 'cancelled' || !D.on.rewards ? '' : '<div class="ticket-earn"><span>' + icon('award', 'ico-sm') + '+' + b.points + ' points</span><span class="muted" style="font-weight:500">' + Store.get().points.toLocaleString() + ' total</span></div>') + '</div>' +
       (open ? '<div class="confirm-actions"><button class="btn btn-primary" data-action="ics" data-id="' + b.id + '">' + icon('calendar') + 'Add to calendar</button>' +
         '<a class="btn btn-ghost" href="#/me">My visits</a></div>' +
@@ -979,7 +980,7 @@
       acts = '<span class="tag tag-accent">' + (b.moved ? 'Moved' : 'Cancelled') + '</span>';
     }
     return '<div class="booking-row ' + state + '"><div class="art" style="' + artStyle(s.art) + '"></div>' +
-      '<div><h4><a href="#/confirmed/' + b.id + '">' + esc(s.name) + '</a></h4><div class="meta">' + dayLabel(b.date) + ' · ' + timeLabel(b.min) + ' · ' + esc(t.name.split(' ')[0]) + ' · ' + money(b.total) + '</div>' +
+      '<div><h4><a href="#/confirmed/' + b.id + '">' + esc(s.name) + '</a></h4><div class="meta">' + dayLabel(b.date) + ' · ' + timeLabel(b.min) + ' · ' + esc(t.name.split(' ')[0]) + ' · ' + money(b.total, b.currency) + '</div>' +
       (state === 'upcoming' ? '<div class="meta countdown" style="font-size:13px">' + relative(b.date, b.min) + '</div>' : '') + '</div>' +
       '<div class="acts">' + acts + '</div></div>';
   }
@@ -1426,9 +1427,9 @@
     var s = svc(b.serviceId), t = therapist(b.therapistId);
     return {
       id: b.id, status: b.status, moved: !!b.moved, createdAt: b.createdAt,
-      date: b.date, min: b.min, duration: b.duration, total: b.total,
+      date: b.date, min: b.min, duration: b.duration, total: b.total, currency: b.currency || D.spa.currency,
       service: s.name, therapist: t.name, guest: Store.get().user.name || 'Guest',
-      time: timeLabel(b.min), day: dayLabel(b.date), price: money(b.total),
+      time: timeLabel(b.min), day: dayLabel(b.date), price: money(b.total, b.currency),
     };
   }
   // Only talk to a page from the same site (or any page when opened from a file).

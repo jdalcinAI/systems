@@ -784,7 +784,7 @@ details.v-hist li span{color:var(--muted)}
 </section>
 </main>
 
-<script src="spa/js/settings.js?v=3"></script>
+<script src="spa/js/settings.js?v=4"></script>
 <script>
 (function(){
 "use strict";
@@ -1204,6 +1204,8 @@ var CAT_MOODS={Massage:["release","calm"],Facial:["glow"],Body:["glow","restore"
 var CAT_ART={Massage:["#E8D5C0","#B98B6E","#4A3328"],Facial:["#FFE6CC","#F4B48C","#C0694A"],Body:["#FBE3E0","#EBAAA4","#9C5753"],Thermal:["#CFE0DD","#7FA7A2","#22413F"],Mind:["#D8D3EE","#9C92C8","#3D3566"]};
 var SPA_GUESTS=["Kadek","Emily","Wulan","Laura","Ketut","Sophie"];
 function spaCur(){return MCUR[st.spa.cur]||MCUR.IDR}
+/* A booking keeps the currency it was made in; the desk adds it up in today's currency. */
+function spaIn(v,cur){var from=MCUR[cur];return from&&cur!==st.spa.cur?v/from.rate*spaCur().rate:v}
 /* Base prices are in rupiah; other currencies are converted and rounded to tidy numbers. */
 function spaConv(base){var c=st.spa.cur,v=base*spaCur().rate;if(c==="IDR")return Math.max(5000,Math.round(v/5000)*5000);return v<20?Math.max(1,Math.round(v)):Math.round(v/5)*5}
 /* Gift cards read better in round amounts: 15, 30, 40, 60, 110. */
@@ -1242,7 +1244,7 @@ P.spa={
  R:{
   desk:function(s){
    var today=spaToday(),live=s.bk.filter(function(b){return b.status!=="cancelled"});
-   var rows=spaSample().concat(live.filter(function(b){return b.date===today}).map(function(b){return {key:"b"+b.id,min:b.min,n:b.guest,sv:b.service,th:b.therapist.split(" ")[0],price:b.total,app:1,id:b.id,def:"Booked"}}));
+   var rows=spaSample().concat(live.filter(function(b){return b.date===today}).map(function(b){return {key:"b"+b.id,min:b.min,n:b.guest,sv:b.service,th:b.therapist.split(" ")[0],price:spaIn(b.total,b.currency),app:1,id:b.id,def:"Booked"}}));
    rows.sort(function(a,b){return a.min-b.min});
    var later=live.filter(function(b){return b.date!==today}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.min-b.min});
    var rev=rows.reduce(function(a,r){return a+r.price},0);
