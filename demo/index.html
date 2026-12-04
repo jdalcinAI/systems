@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>How to test the spa app · KRIYĀ Systems</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: #F4EEE4; color: #17221C; }
+    main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 60px; }
+    .eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #2F4A3A; font-weight: 600; }
+    h1 { font-size: clamp(28px, 5vw, 44px); margin: 8px 0 10px; line-height: 1.1; }
+    p { font-size: 18px; line-height: 1.55; color: #3E4A43; margin: 0 0 22px; max-width: 62ch; }
+    video { width: 100%; height: auto; border-radius: 16px; background: #1F2D25; box-shadow: 0 18px 50px rgba(23,34,28,.18); display: block; }
+    ol { font-size: 17px; line-height: 1.7; color: #3E4A43; padding-left: 22px; margin: 28px 0; }
+    .cta { display: inline-block; background: #2F4A3A; color: #fff; text-decoration: none; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 17px; }
+    .cta:hover { background: #24392D; }
+    code { background: #fff; padding: 2px 8px; border-radius: 6px; font-size: .95em; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">KRIYĀ Systems · Concepts</div>
+    <h1>How to test the spa app</h1>
+    <p>A two-minute walkthrough of Tenang, the ready-made spa booking app on the Concepts page. Watch it, then try it yourself.</p>
+    <video controls preload="metadata" poster="spa-concept-walkthrough.png" src="spa-concept-walkthrough.mp4">
+      <a href="spa-concept-walkthrough.mp4">Download the video</a>
+    </video>
+    <ol>
+      <li>Type a business name and pick <b>Tenang</b>, the ready-made app.</li>
+      <li>Book a time in the left phone, then confirm.</li>
+      <li>Watch the booking appear on the front desk (right phone). Tap <b>Booked</b> to mark the guest as arrived.</li>
+      <li>Use <b>Make it yours</b> to change prices, currency, offers, hours and the menu.</li>
+      <li>Turn on the add-ons (rewards, memberships, gift cards) and see them appear in the app.</li>
+    </ol>
+    <p>Every spa changes one file to make the app its own: <code>concepts/spa/js/settings.js</code>.</p>
+    <a class="cta" href="../concepts/#spa">Try it yourself →</a>
+  </main>
+</body>
+</html>
